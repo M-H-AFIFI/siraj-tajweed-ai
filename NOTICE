@@ -1,0 +1,21 @@
+Third-Party Text and Audio Credits
+
+1. Manaar Tajweed & Harakat AI v1 (code, Hafs phonetic lexicon compiler, and
+   trained manaar-tajweed-v1-int8.onnx weights)
+   Copyright (c) 2026 Mohamed Hany Afifi. Licensed under the MIT License.
+
+2. Tanzil Quran Text (Uthmani, data/uthmani_quran.tsv)
+   Copyright (c) 2007-2021 Tanzil Project (https://tanzil.net).
+   Used under the Creative Commons Attribution 3.0 License (CC BY 3.0).
+
+3. EveryAyah Quran Recitations (training, validation, evaluation, and test clip)
+   Audio recitations hosted by EveryAyah (https://everyayah.com), including the
+   test sample recited by Shaikh Mahmoud Khalil Al-Husary in tests/fixtures/.
+
+4. Muaalem Annotated Recitation Corpus v3 (obadx/muaalem-annotated-v3)
+   Breath-segmented Quranic recitations used during multi-reciter training,
+   distributed on Hugging Face under the MIT License.
+
+5. QDAT Quranic Recitation Learner Dataset (obadx/qdat)
+   Human learner recitations of Al-Baqarah 2:32 used strictly for held-out
+   evaluation, distributed on Hugging Face under the MIT License.

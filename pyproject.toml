@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manaar-tajweed"
+version = "1.0.0"
+description = "12.68M-parameter 4-head Conformer for Quranic Hafs phoneme alignment, harakat checking, and tajweed scoring."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Mohamed Hany Afifi" }
+]
+keywords = ["quran", "tajweed", "harakat", "speech-recognition", "conformer", "onnx"]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "soundfile>=0.12",
+    "torch>=2.1",
+    "onnx>=1.14",
+    "onnxruntime>=1.16",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+train = [
+    "huggingface_hub>=0.20",
+    "pyarrow>=14.0",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[project.scripts]
+manaar-infer = "manaar_tajweed.infer:main"
+manaar-train = "manaar_tajweed.train:main"
+manaar-build-lexicon = "manaar_tajweed.build_lexicon:main"
+manaar-export-onnx = "manaar_tajweed.export_onnx:main"
+manaar-benchmark = "manaar_tajweed.eval_benchmark:main"
+
+[tool.setuptools.packages.find]
+include = ["manaar_tajweed*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
