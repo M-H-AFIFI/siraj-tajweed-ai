@@ -8,7 +8,7 @@ import onnx
 import soundfile as sf
 import torch
 
-from manaar_tajweed import (
+from siraj_tajweed import (
     augment as aug,
     eval_benchmark as eb,
     features as feat,
@@ -16,12 +16,12 @@ from manaar_tajweed import (
     inventory as inv,
     uthmani_phonemizer as up,
 )
-from manaar_tajweed.losses import ManaarMultiTaskLoss
-from manaar_tajweed.model import ManaarConformerConfig, ManaarConformerV1
+from siraj_tajweed.losses import SirajMultiTaskLoss
+from siraj_tajweed.model import SirajConformerConfig, SirajConformerV1
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_WAV = REPO_ROOT / "tests" / "fixtures" / "husary_001002.wav"
-MODEL_PATH = REPO_ROOT / "models" / "manaar-tajweed-v1-int8.onnx"
+MODEL_PATH = REPO_ROOT / "models" / "siraj-tajweed-v1-int8.onnx"
 
 
 def test_hafs_g2p_rules_and_sounds_lexicon() -> None:
@@ -113,7 +113,7 @@ def test_82dim_frontend_parity() -> None:
 
 def test_conformer_param_count_and_multitask_loss_backward() -> None:
     torch.manual_seed(7)
-    model = ManaarConformerV1(ManaarConformerConfig())
+    model = SirajConformerV1(SirajConformerConfig())
     summary = model.parameter_summary()
     assert summary["inference_params"] == 12_679_211
     assert summary["total_params"] == 12_691_288
@@ -139,7 +139,7 @@ def test_conformer_param_count_and_multitask_loss_backward() -> None:
     token_tajweed[:, :, inv.QUALITY] = 1.0
 
     outputs = model.forward_train(feats, lengths_10ms)
-    criterion = ManaarMultiTaskLoss()
+    criterion = SirajMultiTaskLoss()
     loss_out = criterion(
         outputs=outputs,
         phoneme_targets=phoneme_targets,

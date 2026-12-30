@@ -569,7 +569,7 @@ def _download_one_everyayah(
 
     for url in urls:
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "ManaarTajweedTrainer/1.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "SirajTajweedTrainer/1.0"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 raw = resp.read()
             if len(raw) < 512:
@@ -1139,7 +1139,7 @@ def _select_breath_crop(
     return None
 
 
-class ManaarRecitationDataset(Dataset):
+class SirajRecitationDataset(Dataset):
     def __init__(
         self,
         records: Sequence[UtteranceRecord],
@@ -1166,7 +1166,7 @@ class ManaarRecitationDataset(Dataset):
 
         self.records = list(records)
         if not self.records:
-            raise ValueError("ManaarRecitationDataset received 0 records.")
+            raise ValueError("SirajRecitationDataset received 0 records.")
         self.samples_per_epoch = samples_per_epoch or len(self.records)
         self._pcm16_cache: dict[str, np.ndarray] = {}
         self._max_cached_clips = 6000
@@ -1379,7 +1379,7 @@ def _align_clean_reference_targets(cf: aug.AugmentedSample) -> tuple[list[int], 
     return list(cf.harakat_targets), cf.tajweed_targets.copy()
 
 
-def collate_manaar_batch(items: list[dict[str, Any]]) -> dict[str, Any]:
+def collate_siraj_batch(items: list[dict[str, Any]]) -> dict[str, Any]:
     bsz = len(items)
     lengths_10ms = torch.tensor([it["features"].shape[0] for it in items], dtype=torch.long)
     t10_max = int(lengths_10ms.max().item())
@@ -1448,15 +1448,15 @@ def create_dataloaders(
     val_recs = [r for r in records if r.split == "val"]
     eval_recs = [r for r in records if r.split == "eval"]
 
-    train_ds = ManaarRecitationDataset(
+    train_ds = SirajRecitationDataset(
         train_recs,
         book=book,
         is_train=True,
         samples_per_epoch=samples_per_epoch,
         seed=seed,
     )
-    val_ds = ManaarRecitationDataset(val_recs, book=book, is_train=False, seed=seed + 17)
-    eval_ds = ManaarRecitationDataset(eval_recs, book=book, is_train=False, seed=seed + 31)
+    val_ds = SirajRecitationDataset(val_recs, book=book, is_train=False, seed=seed + 17)
+    eval_ds = SirajRecitationDataset(eval_recs, book=book, is_train=False, seed=seed + 31)
 
     pin = torch.cuda.is_available()
     worker_kwargs: dict[str, Any] = {}
@@ -1469,7 +1469,7 @@ def create_dataloaders(
         shuffle=True,
         num_workers=num_workers,
         pin_memory=pin,
-        collate_fn=collate_manaar_batch,
+        collate_fn=collate_siraj_batch,
         drop_last=len(train_ds) > batch_size,
         **worker_kwargs,
     )
@@ -1479,7 +1479,7 @@ def create_dataloaders(
         shuffle=False,
         num_workers=max(0, min(2, num_workers)),
         pin_memory=pin,
-        collate_fn=collate_manaar_batch,
+        collate_fn=collate_siraj_batch,
         **(worker_kwargs if num_workers > 0 else {}),
     )
     eval_loader = DataLoader(
@@ -1488,7 +1488,7 @@ def create_dataloaders(
         shuffle=False,
         num_workers=max(0, min(2, num_workers)),
         pin_memory=pin,
-        collate_fn=collate_manaar_batch,
+        collate_fn=collate_siraj_batch,
         **(worker_kwargs if num_workers > 0 else {}),
     )
     return train_loader, val_loader, eval_loader, leak_report

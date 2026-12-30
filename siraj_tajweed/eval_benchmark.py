@@ -19,7 +19,7 @@ from . import export_onnx as exp_onnx
 from . import features as feat
 from . import inventory as inv
 from .losses import spans_from_ctc_spikes
-from .model import ManaarConformerConfig, ManaarConformerV1
+from .model import SirajConformerConfig, SirajConformerV1
 
 NEVER = -1.0e9
 CORE_FRAMES = 10
@@ -74,7 +74,7 @@ def build_predictor_from_onnx(onnx_path: Path, intra_threads: int = 2) -> Callab
     return _predict
 
 
-def build_predictor_from_torch(model: ManaarConformerV1, device: torch.device) -> Callable[[np.ndarray], DecodedViews]:
+def build_predictor_from_torch(model: SirajConformerV1, device: torch.device) -> Callable[[np.ndarray], DecodedViews]:
     model.eval()
 
     @torch.no_grad()
@@ -819,7 +819,7 @@ def run_full_benchmark(
     if onnx_export_report is None and checkpoint_path is not None and checkpoint_path.exists():
         ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
         state = ckpt.get("ema_state_dict") or ckpt.get("model_state_dict") or ckpt
-        pt_model = ManaarConformerV1(ManaarConformerConfig())
+        pt_model = SirajConformerV1(SirajConformerConfig())
         pt_model.load_state_dict(state, strict=False)
         onnx_export_report = exp_onnx.verify_exported_onnx(pt_model, onnx_path)
 
@@ -880,9 +880,9 @@ def run_full_benchmark(
         }
 
     report: dict[str, Any] = {
-        "model": "manaar-tajweed-v1",
+        "model": "siraj-tajweed-v1",
         "author": "Mohamed Hany Afifi",
-        "project": "Manaar Tajweed AI",
+        "project": "Siraj Tajweed AI",
         "onnx_artifact": {
             "filename": onnx_path.name,
             "bytes": size_bytes,
@@ -908,10 +908,10 @@ def run_full_benchmark(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Benchmark ManaarConformerV1 INT8 ONNX across Harakat and Tajweed suites.")
-    parser.add_argument("--onnx", type=Path, default=Path("models/manaar-tajweed-v1-int8.onnx"))
+    parser = argparse.ArgumentParser(description="Benchmark SirajConformerV1 INT8 ONNX across Harakat and Tajweed suites.")
+    parser.add_argument("--onnx", type=Path, default=Path("models/siraj-tajweed-v1-int8.onnx"))
     parser.add_argument("--checkpoint", type=Path, default=None)
-    parser.add_argument("--report", type=Path, default=Path("benchmarks/manaar-tajweed-v1-report.json"))
+    parser.add_argument("--report", type=Path, default=Path("benchmarks/siraj-tajweed-v1-report.json"))
     parser.add_argument("--cache-dir", type=Path, default=Path("cache"))
     parser.add_argument("--max-eval", type=int, default=200)
     parser.add_argument("--max-qdat", type=int, default=600)

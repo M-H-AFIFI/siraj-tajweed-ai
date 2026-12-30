@@ -1,4 +1,4 @@
-"""Manaar Tajweed & Harakat AI v1."""
+"""Siraj Tajweed & Harakat AI v1."""
 
 from .features import SAMPLE_RATE, WIDTH, SoundFeatures, TorchSoundFeatures, extract_features, extract_features_batch
 from .inventory import (
@@ -64,7 +64,7 @@ from .inventory import (
     is_vowel,
     sound_to_id,
 )
-from .model import ManaarConformerConfig, ManaarConformerV1
+from .model import SirajConformerConfig, SirajConformerV1
 from .uthmani_phonemizer import (
     AyahPhonetics,
     WordPhonetics,
@@ -109,8 +109,8 @@ __all__ = [
     "MADD_HOLD",
     "MADD_WAW",
     "MADD_YA",
-    "ManaarConformerConfig",
-    "ManaarConformerV1",
+    "SirajConformerConfig",
+    "SirajConformerV1",
     "NOISE_CHAR",
     "NOISE_ID",
     "NONE_SILENCE",

@@ -1,9 +1,9 @@
 {
-  "model": "manaar-tajweed-v1",
+  "model": "siraj-tajweed-v1",
   "author": "Mohamed Hany Afifi",
-  "project": "Manaar Teaching Mushaf",
+  "project": "Siraj Teaching Mushaf",
   "onnx_artifact": {
-    "filename": "manaar-tajweed-v1-int8.onnx",
+    "filename": "siraj-tajweed-v1-int8.onnx",
     "bytes": 14502657,
     "megabytes": 13.831,
     "sha256": "abe3916b729ff4d9c57f3a5c57d76614b59e054522353ed19abf694d93594be1",

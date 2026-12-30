@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "manaar-tajweed"
+name = "siraj-tajweed"
 version = "1.0.0"
 description = "12.68M-parameter 4-head Conformer for Quranic Hafs phoneme alignment, harakat checking, and tajweed scoring."
 readme = "README.md"
@@ -33,14 +33,14 @@ dev = [
 ]
 
 [project.scripts]
-manaar-infer = "manaar_tajweed.infer:main"
-manaar-train = "manaar_tajweed.train:main"
-manaar-build-lexicon = "manaar_tajweed.build_lexicon:main"
-manaar-export-onnx = "manaar_tajweed.export_onnx:main"
-manaar-benchmark = "manaar_tajweed.eval_benchmark:main"
+siraj-infer = "siraj_tajweed.infer:main"
+siraj-train = "siraj_tajweed.train:main"
+siraj-build-lexicon = "siraj_tajweed.build_lexicon:main"
+siraj-export-onnx = "siraj_tajweed.export_onnx:main"
+siraj-benchmark = "siraj_tajweed.eval_benchmark:main"
 
 [tool.setuptools.packages.find]
-include = ["manaar_tajweed*"]
+include = ["siraj_tajweed*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

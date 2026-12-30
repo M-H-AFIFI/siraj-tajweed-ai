@@ -19,17 +19,17 @@ from .model import (
     HARAKAT_CLASSES,
     NUM_PHONEMES,
     TAJWEED_CHANNELS,
-    ManaarConformerConfig,
-    ManaarConformerV1,
+    SirajConformerConfig,
+    SirajConformerV1,
 )
 
 PRODUCER_NAME = "Mohamed Hany Afifi"
-MODEL_DOMAIN = "com.manaar.tajweed"
+MODEL_DOMAIN = "com.siraj.tajweed"
 DEFAULT_METADATA = {
     "author": "Mohamed Hany Afifi",
-    "model": "manaar-tajweed-v1",
-    "project": "Manaar Tajweed AI",
-    "architecture": "ManaarConformerV1",
+    "model": "siraj-tajweed-v1",
+    "project": "Siraj Tajweed AI",
+    "architecture": "SirajConformerV1",
     "num_phonemes": str(NUM_PHONEMES),
     "harakat_classes": str(HARAKAT_CLASSES),
     "tajweed_channels": str(TAJWEED_CHANNELS),
@@ -109,7 +109,7 @@ def find_head_matmul_exclusions(onnx_path: Path) -> List[str]:
 
 
 def export_fp32_onnx(
-    model: ManaarConformerV1,
+    model: SirajConformerV1,
     fp32_out_path: Path,
     opset_version: int = 17,
     extra_metadata: Optional[Dict[str, str]] = None,
@@ -187,7 +187,7 @@ def quantize_backbone_int8(
 
 
 def verify_exported_onnx(
-    model: ManaarConformerV1,
+    model: SirajConformerV1,
     int8_onnx_path: Path,
     fp32_onnx_path: Optional[Path] = None,
     test_lengths: Sequence[int] = (24, 80, 157, 300, 420, 600),
@@ -309,7 +309,7 @@ def verify_exported_onnx(
 
 
 def export_and_quantize(
-    model: ManaarConformerV1,
+    model: SirajConformerV1,
     int8_out_path: Path,
     fp32_out_path: Optional[Path] = None,
     extra_metadata: Optional[Dict[str, str]] = None,
@@ -323,7 +323,7 @@ def export_and_quantize(
         return report
 
     with tempfile.TemporaryDirectory() as tmp_dir:
-        tmp_fp32 = Path(tmp_dir) / "manaar-tajweed-v1-fp32.onnx"
+        tmp_fp32 = Path(tmp_dir) / "siraj-tajweed-v1-fp32.onnx"
         export_fp32_onnx(model, tmp_fp32, extra_metadata=extra_metadata)
         q_info = quantize_backbone_int8(tmp_fp32, int8_out_path, extra_metadata=extra_metadata)
         report = verify_exported_onnx(model, int8_out_path, fp32_onnx_path=tmp_fp32) if verify else q_info
@@ -332,7 +332,7 @@ def export_and_quantize(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Export and quantize ManaarConformerV1 to INT8 ONNX.")
+    parser = argparse.ArgumentParser(description="Export and quantize SirajConformerV1 to INT8 ONNX.")
     parser.add_argument(
         "--checkpoint",
         type=Path,
@@ -342,7 +342,7 @@ def main() -> None:
     parser.add_argument(
         "--out",
         type=Path,
-        default=Path("models/manaar-tajweed-v1-int8.onnx"),
+        default=Path("models/siraj-tajweed-v1-int8.onnx"),
         help="Destination INT8 ONNX file path.",
     )
     parser.add_argument(
@@ -354,8 +354,8 @@ def main() -> None:
     args = parser.parse_args()
 
     torch.manual_seed(2026)
-    cfg = ManaarConformerConfig()
-    model = ManaarConformerV1(cfg)
+    cfg = SirajConformerConfig()
+    model = SirajConformerV1(cfg)
 
     extra_meta: Dict[str, str] = {}
     if args.checkpoint is not None:

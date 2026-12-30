@@ -350,7 +350,7 @@ def align_tokens_to_frames(
     return frame_harakat, frame_tajweed, token_of_frame
 
 
-class ManaarMultiTaskLoss(nn.Module):
+class SirajMultiTaskLoss(nn.Module):
     def __init__(
         self,
         aux_ctc_weight: float = 0.30,

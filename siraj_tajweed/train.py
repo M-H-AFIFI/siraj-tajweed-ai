@@ -21,8 +21,8 @@ from . import eval_benchmark as eval_bm
 from . import export_onnx as exp_onnx
 from . import features as feat
 from . import inventory as inv
-from .losses import ManaarMultiTaskLoss, align_tokens_to_frames
-from .model import ManaarConformerConfig, ManaarConformerV1
+from .losses import SirajMultiTaskLoss, align_tokens_to_frames
+from .model import SirajConformerConfig, SirajConformerV1
 
 
 def seed_everything(seed: int) -> None:
@@ -34,7 +34,7 @@ def seed_everything(seed: int) -> None:
 
 
 class ModelEMA:
-    def __init__(self, model: ManaarConformerV1, decay: float = 0.996) -> None:
+    def __init__(self, model: SirajConformerV1, decay: float = 0.996) -> None:
         self.ema = copy.deepcopy(model).eval()
         for p in self.ema.parameters():
             p.requires_grad_(False)
@@ -42,7 +42,7 @@ class ModelEMA:
         self.num_updates = 0
 
     @torch.no_grad()
-    def update(self, model: ManaarConformerV1) -> None:
+    def update(self, model: SirajConformerV1) -> None:
         self.num_updates += 1
         eff_decay = min(self.decay, (1.0 + self.num_updates) / (10.0 + self.num_updates))
         one_minus = 1.0 - eff_decay
@@ -227,7 +227,7 @@ def cosine_warmup_lr(step: int, total_steps: int, warmup_steps: int, max_lr: flo
 
 @torch.no_grad()
 def evaluate_validation(
-    model: ManaarConformerV1,
+    model: SirajConformerV1,
     val_records: list[ds.UtteranceRecord],
     book: ds.QuranPhoneticsBook,
     device: torch.device,
@@ -339,12 +339,12 @@ def evaluate_validation(
 
 def parse_args() -> argparse.Namespace:
     repo_default = Path(__file__).resolve().parents[1]
-    parser = argparse.ArgumentParser(description="Train ManaarConformerV1 and export INT8 ONNX + benchmark report.")
+    parser = argparse.ArgumentParser(description="Train SirajConformerV1 and export INT8 ONNX + benchmark report.")
     parser.add_argument("--repo-root", type=Path, default=repo_default)
     parser.add_argument("--cache-dir", type=Path, default=Path("./cache"))
     parser.add_argument("--checkpoint-dir", type=Path, default=Path("./checkpoints"))
-    parser.add_argument("--onnx-out", type=Path, default=Path("./models/manaar-tajweed-v1-int8.onnx"))
-    parser.add_argument("--report-out", type=Path, default=Path("./benchmarks/manaar-tajweed-v1-report.json"))
+    parser.add_argument("--onnx-out", type=Path, default=Path("./models/siraj-tajweed-v1-int8.onnx"))
+    parser.add_argument("--report-out", type=Path, default=Path("./benchmarks/siraj-tajweed-v1-report.json"))
 
     parser.add_argument("--epochs", type=int, default=45)
     parser.add_argument("--warmup-clean-epochs", type=int, default=6)
@@ -414,11 +414,11 @@ def main() -> None:
     val_records = [r for r in records if r.split == "val"]
     eval_records = [r for r in records if r.split == "eval"]
 
-    cfg = ManaarConformerConfig()
-    model = ManaarConformerV1(cfg).to(device)
+    cfg = SirajConformerConfig()
+    model = SirajConformerV1(cfg).to(device)
     ema = ModelEMA(model, decay=args.ema_decay)
     param_info = model.parameter_summary()
-    print(f"[model] ManaarConformerV1 initialized: {param_info}")
+    print(f"[model] SirajConformerV1 initialized: {param_info}")
 
     best_ckpt_path = args.checkpoint_dir / "best.pt"
     last_ckpt_path = args.checkpoint_dir / "last.pt"
@@ -438,7 +438,7 @@ def main() -> None:
             samples_per_epoch=args.samples_per_epoch,
             seed=args.seed,
         )
-        train_ds: ds.ManaarRecitationDataset = train_loader.dataset  # type: ignore[assignment]
+        train_ds: ds.SirajRecitationDataset = train_loader.dataset  # type: ignore[assignment]
 
         steps_per_epoch = max(1, len(train_loader) // max(1, args.grad_accum))
         total_steps = steps_per_epoch * args.epochs
@@ -446,7 +446,7 @@ def main() -> None:
 
         optimizer = build_optimizer(model, lr=args.lr, weight_decay=args.weight_decay, use_cuda=use_cuda)
         scaler = torch.amp.GradScaler("cuda", enabled=(use_cuda and not use_bf16))
-        criterion = ManaarMultiTaskLoss().to(device)
+        criterion = SirajMultiTaskLoss().to(device)
 
         if args.resume and last_ckpt_path.exists():
             ckpt = torch.load(last_ckpt_path, map_location=device, weights_only=False)
@@ -683,7 +683,7 @@ def main() -> None:
 
     print(f"[export] Loading best EMA checkpoint from {best_ckpt_path}...")
     best_ckpt = torch.load(best_ckpt_path, map_location="cpu", weights_only=False)
-    export_model = ManaarConformerV1(cfg)
+    export_model = SirajConformerV1(cfg)
     export_state = best_ckpt.get("ema_state_dict") or best_ckpt["model_state_dict"]
     export_model.load_state_dict(export_state, strict=True)
 

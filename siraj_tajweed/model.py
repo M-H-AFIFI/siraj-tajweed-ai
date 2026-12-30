@@ -12,7 +12,7 @@ from .inventory import HARAKAT_CLASSES, NUM_PHONEMES, SOUNDS_ALL, TAJWEED_CHANNE
 
 
 @dataclass
-class ManaarConformerConfig:
+class SirajConformerConfig:
     in_features: int = 82
     d_model: int = 256
     n_layers: int = 12
@@ -51,7 +51,7 @@ class FreqBandSE(nn.Module):
 
 
 class ConvSubsamplingStem(nn.Module):
-    def __init__(self, cfg: ManaarConformerConfig) -> None:
+    def __init__(self, cfg: SirajConformerConfig) -> None:
         super().__init__()
         c1, c2 = cfg.stem_channels
         self.conv1 = nn.Conv2d(1, c1, kernel_size=3, stride=(2, 2), padding=1)
@@ -207,7 +207,7 @@ class ConformerConvModule(nn.Module):
 
 
 class MacaronConformerBlock(nn.Module):
-    def __init__(self, cfg: ManaarConformerConfig) -> None:
+    def __init__(self, cfg: SirajConformerConfig) -> None:
         super().__init__()
         self.ffn1 = SwiGLUFFN(cfg.d_model, cfg.ffn_dim, cfg.dropout)
         self.mhsa = RelPosMultiHeadAttention(cfg.d_model, cfg.n_heads, cfg.dropout)
@@ -257,10 +257,10 @@ class ArticulatorySpanHead(nn.Module):
         return self.proj(h)
 
 
-class ManaarConformerV1(nn.Module):
-    def __init__(self, cfg: Optional[ManaarConformerConfig] = None) -> None:
+class SirajConformerV1(nn.Module):
+    def __init__(self, cfg: Optional[SirajConformerConfig] = None) -> None:
         super().__init__()
-        self.cfg = cfg or ManaarConformerConfig()
+        self.cfg = cfg or SirajConformerConfig()
         c = self.cfg
 
         self.stem = ConvSubsamplingStem(c)

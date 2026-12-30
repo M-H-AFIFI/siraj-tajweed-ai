@@ -220,14 +220,14 @@ def _load_uthmani_cached(resolved_path: str) -> dict[tuple[int, int], str]:
     if resolved_path:
         return _parse_uthmani_file(Path(resolved_path))
 
-    env_path = os.environ.get("MANAAR_UTHMANI_PATH")
+    env_path = os.environ.get("SIRAJ_UTHMANI_PATH")
     candidates: list[Path] = []
     if env_path:
         candidates.append(Path(env_path))
     root = _repo_root()
     candidates.extend([
         root / "data" / "uthmani_quran.tsv",
-        Path.home() / ".cache" / "manaar_tajweed" / "uthmani.json",
+        Path.home() / ".cache" / "siraj_tajweed" / "uthmani.json",
     ])
 
     for path in candidates:
@@ -236,11 +236,11 @@ def _load_uthmani_cached(resolved_path: str) -> dict[tuple[int, int], str]:
             if len(verses) == 6236:
                 return verses
 
-    cache_file = Path.home() / ".cache" / "manaar_tajweed" / "uthmani.json"
+    cache_file = Path.home() / ".cache" / "siraj_tajweed" / "uthmani.json"
     cache_file.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(
         "https://api.quran.com/api/v4/quran/verses/uthmani",
-        headers={"User-Agent": "ManaarTajweed/1.0"},
+        headers={"User-Agent": "SirajTajweed/1.0"},
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         payload = json.loads(resp.read().decode("utf-8"))

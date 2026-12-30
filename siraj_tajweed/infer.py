@@ -18,7 +18,7 @@ from . import uthmani_phonemizer as up
 from .losses import spans_from_ctc_spikes
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODEL_PATH = REPO_ROOT / "models" / "manaar-tajweed-v1-int8.onnx"
+DEFAULT_MODEL_PATH = REPO_ROOT / "models" / "siraj-tajweed-v1-int8.onnx"
 WRONG_PASSAGE_COST_LIMIT = 2.2
 
 
@@ -359,12 +359,12 @@ def check_recitation(
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Check Quranic Hafs recitation, harakats, and tajweed with ManaarConformerV1.")
+    parser = argparse.ArgumentParser(description="Check Quranic Hafs recitation, harakats, and tajweed with SirajConformerV1.")
     parser.add_argument("--wav", type=Path, required=True, help="Input WAV file (resampled to 16 kHz mono if needed).")
     parser.add_argument("--surah", type=int, default=None, help="Surah number (1..114).")
     parser.add_argument("--ayah", type=int, default=None, help="Ayah number within the surah.")
     parser.add_argument("--text", type=str, default=None, help="Custom Uthmani Arabic text to check against.")
-    parser.add_argument("--model", type=Path, default=DEFAULT_MODEL_PATH, help="Path to manaar-tajweed-v1-int8.onnx.")
+    parser.add_argument("--model", type=Path, default=DEFAULT_MODEL_PATH, help="Path to siraj-tajweed-v1-int8.onnx.")
     parser.add_argument("--json", action="store_true", help="Print structured JSON output.")
     args = parser.parse_args(argv)
 

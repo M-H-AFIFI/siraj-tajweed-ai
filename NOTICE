@@ -1,7 +1,7 @@
 Third-Party Text and Audio Credits
 
-1. Manaar Tajweed & Harakat AI v1 (code, Hafs phonetic lexicon compiler, and
-   trained manaar-tajweed-v1-int8.onnx weights)
+1. Siraj Tajweed & Harakat AI v1 (code, Hafs phonetic lexicon compiler, and
+   trained siraj-tajweed-v1-int8.onnx weights)
    Copyright (c) 2026 Mohamed Hany Afifi. Licensed under the MIT License.
 
 2. Tanzil Quran Text (Uthmani, data/uthmani_quran.tsv)
